@@ -12,10 +12,12 @@ import com.vaadin.flow.data.renderer.LitRenderer;
 import com.vaadin.flow.data.renderer.LocalDateRenderer;
 import com.vaadin.flow.data.renderer.Renderer;
 import com.vaadin.quarkus.annotation.RouteScoped;
+import de.gedoplan.showcase.event.Created;
 import de.gedoplan.showcase.model.Customer;
 import de.gedoplan.showcase.model.Interest;
 import de.gedoplan.showcase.service.CustomerService;
 import de.gedoplan.showcase.ui.order.OrderDialogComponent;
+import jakarta.enterprise.event.Observes;
 import jakarta.inject.Inject;
 import lombok.extern.jbosslog.JBossLog;
 
@@ -70,7 +72,7 @@ public class CustomerListComponent extends Grid<Customer> {
             customer -> String.join(", ", customer.getInterests().stream().map(Interest::getDisplayName).toList()));
   }
 
-  void refresh(Customer customer) {
+  void refresh(@Observes @Created Customer customer) {
     setItems(customerService.listAll());
   }
 }
