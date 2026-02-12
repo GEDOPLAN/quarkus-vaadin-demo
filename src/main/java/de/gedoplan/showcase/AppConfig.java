@@ -1,8 +1,9 @@
 package de.gedoplan.showcase;
 
+import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.page.AppShellConfigurator;
-import com.vaadin.flow.theme.Theme;
+import com.vaadin.flow.theme.aura.Aura;
 
-@Theme("starter-theme")
+@StyleSheet(Aura.STYLESHEET)
 public class AppConfig implements AppShellConfigurator {
 }
